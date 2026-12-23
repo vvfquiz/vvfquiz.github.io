@@ -16,132 +16,191 @@
       margin: 0; min-height: 100vh;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg); color: var(--text); display: flex; justify-content: center;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(16px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));
+      touch-action: manipulation;
     }
-    .app { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 14px; }
+    .app { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 14px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.92rem; color: var(--muted); }
     .pill {
       background: var(--card); border: 1px solid var(--border); border-radius: 999px;
-      padding: 6px 12px; color: var(--text); font-size: 0.85rem;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56%;
+      padding: 8px 14px; color: var(--text); font-size: 0.86rem; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 58%;
     }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
       padding: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
     h1, h2 { margin: 0 0 8px; }
-    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; line-height: 1.4; }
-    .scope-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+
+    /* Selezione materia intuitiva: tendina + chip rapidi */
+    .subject-picker {
+      background: #0f172a; border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .picker-label { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .subject-select {
+      width: 100%; min-height: 48px; background: var(--card); color: var(--text);
+      border: 1.5px solid var(--border); border-radius: 13px; padding: 10px 14px;
+      font-size: 1rem; font-weight: 650; font-family: inherit; cursor: pointer;
+    }
+    .scope-bar {
+      display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 4px;
+      scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    }
     .scope-chip {
-      flex: 0 0 auto; padding: 8px 13px; border-radius: 999px;
-      border: 1px solid var(--border); background: #0f172a; color: var(--text);
-      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      flex: 0 0 auto; min-height: 42px; padding: 8px 14px; border-radius: 999px;
+      border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+      font-size: 0.88rem; font-weight: 650; cursor: pointer; display: inline-flex; align-items: center;
     }
     .scope-chip.active { border-color: var(--accent); background: rgba(59, 130, 246, 0.25); color: #dbeafe; }
+
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
-    .stat-box { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat-num { font-size: 1.25rem; font-weight: 750; }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+    .stat-box { background: #0f172a; border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; }
+    .stat-num { font-size: 1.3rem; font-weight: 750; }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
     .c-ok { color: #4ade80; } .c-ko { color: #f87171; } .c-na { color: #facc15; }
-    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     button.menu-btn, button.option, button.primary, button.secondary, button.exam-btn {
-      width: 100%; font-family: inherit; border-radius: 14px; cursor: pointer;
+      width: 100%; font-family: inherit; border-radius: 15px; cursor: pointer; min-height: 48px;
     }
     button.menu-btn {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 14px 16px; background: #0f172a; color: var(--text);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 15px 16px; background: #0f172a; color: var(--text);
       border: 1.5px solid var(--border); font-size: 0.98rem; font-weight: 600; text-align: left;
     }
     button.menu-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     button.menu-btn.general { border-color: var(--accent); background: rgba(59, 130, 246, 0.16); }
     button.menu-btn.browse { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
     button.exam-btn {
-      padding: 15px 16px; background: rgba(217, 119, 6, 0.18);
-      border: 1.5px solid var(--exam); color: #fde68a; font-size: 1rem; font-weight: 700; margin-bottom: 10px;
+      padding: 16px 18px; background: rgba(217, 119, 6, 0.2);
+      border: 1.5px solid var(--exam); color: #fde68a; font-size: 1.02rem; font-weight: 750; margin-bottom: 10px;
     }
     button.exam-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+    /* Configurazione esame con slider touch-friendly */
     .exam-config {
-      background: #0f172a; border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; margin-bottom: 12px;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 14px;
     }
-    .exam-config-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-    .field-lbl { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: var(--muted); }
-    .field-lbl input {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 10px; font-size: 0.94rem; font-family: inherit;
+    .slider-block { display: flex; flex-direction: column; gap: 8px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .slider-title { font-size: 0.88rem; font-weight: 650; color: var(--text); }
+    .slider-controls { display: flex; align-items: center; gap: 8px; }
+    .slider-val {
+      min-width: 56px; text-align: center; font-size: 0.9rem; font-weight: 700;
+      color: #dbeafe; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 8px;
     }
-    .per-subject-box { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px; }
+    .num-inline {
+      width: 74px; min-height: 40px; background: var(--card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px;
+      font-size: 0.95rem; font-weight: 700; text-align: center; font-family: inherit;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none;
+      width: 100%; height: 34px; background: transparent; cursor: pointer; margin: 0;
+      touch-action: pan-y;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent) var(--pct, 0%), #334155 var(--pct, 0%), #334155 100%);
+      border: 1px solid #475569;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #eff6ff; border: 3px solid var(--accent);
+      margin-top: -10px; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 10px; border-radius: 999px; background: #334155; border: 1px solid #475569;
+    }
+    input[type="range"]::-moz-range-progress {
+      height: 10px; border-radius: 999px; background: var(--accent);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #eff6ff; border: 3px solid var(--accent);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .per-subject-box { border-top: 1px solid var(--border); padding-top: 12px; }
     .per-subject-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 0.86rem; color: var(--muted); margin-bottom: 10px; flex-wrap: wrap;
     }
-    .mini-actions { display: flex; gap: 6px; }
+    .mini-actions { display: flex; gap: 8px; }
     .mini-btn {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 4px 9px; font-size: 0.78rem; font-family: inherit; cursor: pointer;
+      min-height: 40px; background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 14px; font-size: 0.86rem; font-weight: 650; font-family: inherit; cursor: pointer;
     }
     .per-subject-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px;
-      max-height: 220px; overflow-y: auto; padding-right: 2px;
+      display: grid; grid-template-columns: 1fr; gap: 10px;
+      max-height: 300px; overflow-y: auto; padding-right: 4px; -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 520px) {
+      .per-subject-grid { grid-template-columns: 1fr 1fr; }
     }
     .subj-quota {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px;
-      font-size: 0.82rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
     }
-    .subj-quota span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .subj-quota input {
-      width: 58px; background: #0f172a; color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 4px 6px; font-size: 0.85rem; text-align: center; font-family: inherit;
+    .subj-quota-info { display: flex; flex-direction: column; min-width: 0; }
+    .subj-quota-name { font-size: 0.92rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .subj-quota-avail { font-size: 0.78rem; color: var(--muted); }
+    .subj-quota-select {
+      flex: 0 0 auto; min-height: 42px; min-width: 96px;
+      background: #0f172a; color: #fde68a; border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 10px; font-size: 0.9rem; font-weight: 700; font-family: inherit; cursor: pointer;
     }
 
     .section-label { margin: 14px 0 8px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
-    .badge { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
-    .demo-badge {
-      display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
-      background: rgba(234, 179, 8, 0.2); color: #facc15; font-size: 0.74rem; font-weight: 700;
-    }
-    .upload-row { display: flex; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-    label.file-label {
-      flex: 1 1 180px; text-align: center; padding: 12px;
-      border: 1.5px dashed var(--border); border-radius: 14px; color: var(--muted); font-size: 0.86rem; cursor: pointer;
-    }
-    .hidden-file-input {
-      position: fixed; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none;
-    }
-    .progress-wrap { height: 8px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .badge { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+    .footer-actions { display: flex; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
+
+    .progress-wrap { height: 10px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
     .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.25s ease; }
     .q-img { width: 100%; max-height: 260px; object-fit: contain; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 8px; background: #0f172a; }
-    .img-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
-    .question { font-size: 1.14rem; line-height: 1.4; margin: 0 0 16px; font-weight: 650; }
+    .img-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .question { font-size: 1.16rem; line-height: 1.42; margin: 0 0 16px; font-weight: 650; }
     .options { display: flex; flex-direction: column; gap: 10px; }
-    button.option { text-align: left; padding: 14px 16px; font-size: 1rem; color: var(--text); background: #0f172a; border: 1.5px solid var(--border); }
+    button.option { text-align: left; padding: 15px 16px; font-size: 1.02rem; color: var(--text); background: #0f172a; border: 1.5px solid var(--border); }
     button.option.selected { border-color: var(--accent); background: rgba(59, 130, 246, 0.22); }
     button.option.correct { background: rgba(22, 163, 74, 0.22); border-color: var(--ok); }
     button.option.wrong { background: rgba(220, 38, 38, 0.22); border-color: var(--ko); }
-    .feedback { margin-top: 14px; min-height: 22px; font-size: 0.94rem; color: var(--muted); line-height: 1.4; }
-    .actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    button.primary { flex: 1; padding: 14px 16px; font-size: 1rem; font-weight: 650; border: none; background: var(--accent); color: #fff; }
+    .feedback { margin-top: 14px; min-height: 24px; font-size: 0.95rem; color: var(--muted); line-height: 1.45; }
+
+    .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .actions .span-2 { grid-column: 1 / -1; }
+    button.primary { padding: 14px 16px; font-size: 1rem; font-weight: 700; border: none; background: var(--accent); color: #fff; }
     button.primary:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.secondary { flex: 1; padding: 14px 16px; font-size: 0.92rem; font-weight: 600; border: 1.5px solid var(--border); background: transparent; color: var(--text); }
+    button.secondary { padding: 14px 14px; font-size: 0.95rem; font-weight: 650; border: 1.5px solid var(--border); background: transparent; color: var(--text); }
     button.secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
     .browse-search {
-      width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; font-family: inherit; margin-bottom: 10px;
+      width: 100%; min-height: 46px; background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 14px; font-size: 0.96rem; font-family: inherit; margin-bottom: 10px;
     }
     mark.hit { background: rgba(250, 204, 21, 0.35); color: #fef08a; padding: 0 3px; border-radius: 4px; }
     .browse-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
-    select, input.jump-input { background: #0f172a; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.88rem; font-family: inherit; }
-    input.jump-input { width: 78px; }
-    .status-tag { display: inline-block; font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; background: #0f172a; border: 1px solid var(--border); color: var(--muted); }
+    select.browse-ctrl, input.jump-input {
+      min-height: 44px; background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; font-size: 0.92rem; font-family: inherit;
+    }
+    select.browse-ctrl { flex: 1 1 160px; }
+    input.jump-input { width: 92px; text-align: center; }
+    .browse-slider-wrap { margin-bottom: 12px; }
+    .status-tag { display: inline-block; font-size: 0.82rem; padding: 5px 11px; border-radius: 999px; margin-bottom: 10px; background: #0f172a; border: 1px solid var(--border); color: var(--muted); }
     .status-tag.ok { border-color: var(--ok); color: #4ade80; }
     .status-tag.ko { border-color: var(--ko); color: #f87171; }
     .status-tag.na { border-color: var(--warn); color: #facc15; }
     .result-score { font-size: 2rem; font-weight: 750; margin: 6px 0 8px; }
-    .status-note { font-size: 0.84rem; color: var(--muted); min-height: 18px; word-break: break-word; }
+    .status-note { flex: 1 1 200px; font-size: 0.85rem; color: var(--muted); margin: 0; word-break: break-word; }
     .review-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-    .review-item { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.9rem; line-height: 1.4; }
+    .review-item { background: #0f172a; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 0.92rem; line-height: 1.45; }
     .review-item.ok { border-left: 4px solid var(--ok); }
     .review-item.ko { border-left: 4px solid var(--ko); }
     .review-item.na { border-left: 4px solid var(--warn); }
@@ -161,8 +220,14 @@
 
     <section class="card" id="menu-card">
       <h1>Allenamento & Esame</h1>
-      <p class="subtitle">Seleziona una materia (CSV) per allenarti, fare la simulazione d'esame o sfogliare le domande.</p>
-      <div class="scope-bar" id="scope-bar"></div>
+      <p class="subtitle">Le materie vengono caricate automaticamente da <code>materie.json</code> e dalla cartella <code>csv/</code>.</p>
+
+      <div class="subject-picker">
+        <label class="picker-label" for="subject-select">Materia attiva</label>
+        <select id="subject-select" class="subject-select"></select>
+        <div class="scope-bar" id="scope-bar" aria-label="Selezione rapida materia"></div>
+      </div>
+
       <div class="stats-grid">
         <div class="stat-box"><div class="stat-num c-ok" id="stat-ok">0</div><div class="stat-lbl">Corrette</div></div>
         <div class="stat-box"><div class="stat-num c-ko" id="stat-ko">0</div><div class="stat-lbl">Sbagliate</div></div>
@@ -170,16 +235,26 @@
       </div>
 
       <div class="exam-config">
-        <div class="exam-config-row">
-          <label class="field-lbl">
-            Domande esame
-            <input type="number" id="exam-count-input" min="1" max="500" value="30" />
-          </label>
-          <label class="field-lbl">
-            Durata (minuti)
-            <input type="number" id="exam-minutes-input" min="1" max="300" value="45" />
-          </label>
+        <div class="slider-block">
+          <div class="slider-head">
+            <label class="slider-title" for="exam-count-range">Domande esame</label>
+            <div class="slider-controls">
+              <input type="number" id="exam-count-input" class="num-inline" min="1" max="500" value="30" />
+            </div>
+          </div>
+          <input type="range" id="exam-count-range" min="1" max="100" value="30" />
         </div>
+
+        <div class="slider-block">
+          <div class="slider-head">
+            <label class="slider-title" for="exam-minutes-range">Durata esame (minuti)</label>
+            <div class="slider-controls">
+              <input type="number" id="exam-minutes-input" class="num-inline" min="1" max="300" value="45" />
+            </div>
+          </div>
+          <input type="range" id="exam-minutes-range" min="5" max="180" step="5" value="45" />
+        </div>
+
         <div class="per-subject-box" id="per-subject-box" hidden>
           <div class="per-subject-head">
             <span id="per-subject-summary">Domande per materia (0 = disattivato)</span>
@@ -197,14 +272,11 @@
       <div class="menu-grid" id="targeted-list"></div>
       <div class="section-label">Quiz completo & consultazione</div>
       <div class="menu-grid" id="menu-list"></div>
-      <div class="upload-row">
-        <label class="file-label" for="csv-upload">+ Carica / aggiorna CSV</label>
-        <input id="csv-upload" class="hidden-file-input" type="file" accept=".csv,text/csv" multiple />
-        <label class="file-label" for="img-upload">+ Carica immagini locali</label>
-        <input id="img-upload" class="hidden-file-input" type="file" accept="image/*" multiple />
-        <button class="secondary" id="reset-stats-btn" style="flex:0 0 auto; padding: 12px 14px;">Reset materia</button>
+
+      <div class="footer-actions">
+        <p class="status-note" id="status-note"></p>
+        <button class="secondary" id="reset-stats-btn" style="flex:0 0 auto; min-height:42px; padding:10px 14px;">Reset materia</button>
       </div>
-      <p class="status-note" id="status-note"></p>
     </section>
 
     <section class="card" id="quiz-card" hidden>
@@ -214,18 +286,18 @@
       <div class="options" id="options"></div>
       <div class="feedback" id="feedback"></div>
       <div class="actions">
-        <button class="secondary" id="menu-btn">Menu</button>
         <button class="secondary" id="prev-btn" disabled>Indietro</button>
+        <button class="primary" id="next-btn" disabled>Avanti</button>
         <button class="secondary" id="clear-btn" hidden>Svuota</button>
         <button class="secondary" id="skip-btn">Salta</button>
-        <button class="primary" id="next-btn" disabled>Avanti</button>
+        <button class="secondary span-2" id="menu-btn">Torna al menu</button>
       </div>
     </section>
 
     <section class="card" id="browse-card" hidden>
       <input type="search" id="browse-search" class="browse-search" placeholder="Cerca nel testo della domanda..." autocomplete="off" />
       <div class="browse-controls">
-        <select id="browse-filter">
+        <select id="browse-filter" class="browse-ctrl">
           <option value="all">Tutte</option>
           <option value="never">Mai risposte</option>
           <option value="wrong">Sbagliate</option>
@@ -233,7 +305,14 @@
           <option value="correct">Corrette</option>
         </select>
         <input type="number" min="1" class="jump-input" id="browse-jump" placeholder="N. / pos" />
-        <button class="secondary" id="browse-go-btn" style="flex:0 0 auto; padding:8px 12px;">Vai</button>
+        <button class="secondary" id="browse-go-btn" style="padding:10px 14px;">Vai</button>
+      </div>
+      <div class="browse-slider-wrap">
+        <div class="slider-head">
+          <span class="slider-title">Posizione</span>
+          <span class="slider-val" id="browse-range-val">0 / 0</span>
+        </div>
+        <input type="range" id="browse-range" min="0" max="0" value="0" />
       </div>
       <div class="status-tag" id="browse-status">Stato: mai risposta</div>
       <img id="b-image" class="q-img" alt="Immagine domanda" hidden />
@@ -241,9 +320,9 @@
       <h2 class="question" id="b-question"></h2>
       <div class="options" id="b-options"></div>
       <div class="actions">
-        <button class="secondary" id="b-menu-btn">Menu</button>
         <button class="secondary" id="b-prev-btn">Precedente</button>
         <button class="primary" id="b-next-btn">Successiva</button>
+        <button class="secondary span-2" id="b-menu-btn">Torna al menu</button>
       </div>
     </section>
 
@@ -266,16 +345,6 @@
     const DEFAULT_EXAM_QUESTIONS = 30;
     const DEFAULT_EXAM_MINUTES = 45;
 
-    const EMBEDDED_CSV = [
-      { id: "geografia", nome: "Geografia", file: "csv/geografia.csv", csv: `,1,"Qual è la capitale dell'Italia?","Milano","Roma","Napoli",,2,,
-,2,"Quale fiume bagna Firenze?","Po","Tevere","Arno",,3,,
-,3,"Qual è l'oceano più vasto?","Atlantico","Indiano","Pacifico",,3,,` },
-      { id: "storia", nome: "Storia", file: "csv/storia.csv", csv: `,1,"In che anno è iniziata la Repubblica Italiana?","1945","1946","1948",,2,,
-,2,"Chi guidò la spedizione dei Mille?","Cavour","Garibaldi","Mazzini",,2,,` },
-      { id: "scienze", nome: "Scienze", file: "csv/scienze.csv", csv: `,1,"Quale gas assorbono principalmente le piante?","Ossigeno","Azoto","Anidride carbonica",,3,,
-,2,"Qual è il simbolo chimico dell'acqua?","CO2","H2O","NaCl",,2,,` }
-    ];
-
     function loadExamConfig() {
       try {
         const parsed = JSON.parse(localStorage.getItem(EXAM_CONFIG_KEY) || "{}");
@@ -290,8 +359,8 @@
     }
 
     const state = {
-      subjects: [], selectedScope: "ALL", isFallback: false,
-      history: loadHistory(), localImages: {},
+      subjects: [], selectedScope: "ALL",
+      history: loadHistory(),
       examConfig: loadExamConfig(),
       mode: "study", activeScope: "ALL", activeLabel: "",
       activeQuestions: [], answers: [], studyVisited: [], index: 0, answeredStudy: false,
@@ -303,6 +372,7 @@
     const elQuizCard = document.getElementById("quiz-card");
     const elBrowseCard = document.getElementById("browse-card");
     const elResultCard = document.getElementById("result-card");
+    const elSubjectSelect = document.getElementById("subject-select");
     const elScopeBar = document.getElementById("scope-bar");
     const elMenuList = document.getElementById("menu-list");
     const elTargetedList = document.getElementById("targeted-list");
@@ -319,10 +389,22 @@
     const elExamBtn = document.getElementById("exam-btn");
     const elBrowseSearch = document.getElementById("browse-search");
     const elExamCountInput = document.getElementById("exam-count-input");
+    const elExamCountRange = document.getElementById("exam-count-range");
     const elExamMinutesInput = document.getElementById("exam-minutes-input");
+    const elExamMinutesRange = document.getElementById("exam-minutes-range");
+    const elBrowseRange = document.getElementById("browse-range");
+    const elBrowseRangeVal = document.getElementById("browse-range-val");
     const elPerSubjectBox = document.getElementById("per-subject-box");
     const elPerSubjectGrid = document.getElementById("per-subject-grid");
     const elPerSubjectSummary = document.getElementById("per-subject-summary");
+
+    function setSliderFill(rangeEl) {
+      const min = Number(rangeEl.min) || 0;
+      const max = Number(rangeEl.max) || 100;
+      const val = Number(rangeEl.value) || 0;
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      rangeEl.style.setProperty("--pct", `${Math.max(0, Math.min(100, pct))}%`);
+    }
 
     function loadHistory() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
@@ -358,9 +440,8 @@
       if (!val) return [];
       if (/^(https?:\/\/|data:image\/|blob:)/i.test(val)) return [val];
       const base = val.split("/").pop();
-      const lowerBase = base.toLowerCase();
       const noCsvPrefix = val.replace(/^(\.\/)?csv\//i, "");
-      return [...new Set([state.localImages[base], state.localImages[lowerBase], val, `csv/${noCsvPrefix}`, `csv/${base}`].filter(Boolean))];
+      return [...new Set([val, `csv/${noCsvPrefix}`, `csv/${base}`].filter(Boolean))];
     }
 
     function attachImage(imgEl, noteEl, rawImg, altText) {
@@ -424,16 +505,14 @@
       return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
     }
 
-    function loadFallback(msg) {
-      state.isFallback = true;
-      state.subjects = EMBEDDED_CSV.map(item => ({ id: item.id, nome: item.nome, file: item.file, isFallback: true, questions: parseCSV(item.csv, item.id, item.nome) }));
-      elStatus.textContent = msg;
-    }
-
     async function initSubjects() {
-      loadFallback("Stai visualizzando le domande di prova perché non sono state trovate materie nella cartella csv/.");
+      state.subjects = [];
       renderMenu();
-      if (location.protocol === "file:") return;
+
+      if (location.protocol === "file:") {
+        elStatus.textContent = "Apri l'app tramite un server web o GitHub Pages per leggere materie.json e csv/.";
+        return;
+      }
 
       const byId = new Map();
       const notes = [];
@@ -448,18 +527,22 @@
             const csvRes = await fetch(path, { cache: "no-store" });
             if (!csvRes.ok) { notes.push(`${m.nome}: HTTP ${csvRes.status}`); continue; }
             const qs = parseCSV(await csvRes.text(), id, m.nome);
-            if (qs.length) byId.set(id, { id, nome: m.nome, file: path, isFallback: false, questions: qs });
+            if (qs.length) byId.set(id, { id, nome: m.nome, file: path, questions: qs });
             else notes.push(`${m.nome}: 0 righe valide`);
           } catch (e) { notes.push(`${m.nome}: ${e.message}`); }
         }
-        if (byId.size > 0) {
-          state.isFallback = false; state.subjects = [...byId.values()];
-          elStatus.textContent = notes.length ? `Caricate ${state.subjects.length} materie. Avvisi: ${notes.join(" | ")}` : `Caricate ${state.subjects.length} materie da CSV.`;
-          renderMenu();
+        state.subjects = [...byId.values()];
+        if (state.subjects.length > 0) {
+          elStatus.textContent = notes.length
+            ? `Caricate ${state.subjects.length} materie. Avvisi: ${notes.join(" | ")}`
+            : `Caricate ${state.subjects.length} materie da csv/.`;
+        } else {
+          elStatus.textContent = "Nessuna domanda valida trovata in materie.json / csv/.";
         }
-      } catch {
-        // Mantiene le materie di prova già caricate.
+      } catch (e) {
+        elStatus.textContent = `Impossibile leggere materie.json (${e.message}). Controlla la cartella csv/.`;
       }
+      renderMenu();
     }
 
     function getScopeQuestions(scopeId) {
@@ -504,7 +587,15 @@
       const totalPicked = getActiveQuotaTotal();
       elPerSubjectSummary.textContent = activeSubjects > 0
         ? `Quote attive: ${totalPicked} dom. su ${activeSubjects} materie`
-        : "Domande per materia (0 = disattivato, usa totale sopra)";
+        : "Domande per materia (0 = disattivato)";
+    }
+
+    function buildQuotaOptions(maxCount) {
+      const vals = [0];
+      const step = maxCount > 60 ? 10 : maxCount > 25 ? 5 : 1;
+      for (let i = step; i < maxCount; i += step) vals.push(i);
+      if (maxCount > 0 && !vals.includes(maxCount)) vals.push(maxCount);
+      return vals;
     }
 
     function renderPerSubjectQuotas() {
@@ -514,37 +605,70 @@
 
       elPerSubjectGrid.innerHTML = "";
       for (const s of state.subjects) {
-        const rawVal = Math.max(0, Number(state.examConfig.perSubject[s.id]) || 0);
-        const wrap = document.createElement("label");
+        const maxQ = s.questions.length;
+        const rawVal = Math.max(0, Math.min(Number(state.examConfig.perSubject[s.id]) || 0, maxQ));
+
+        const wrap = document.createElement("div");
         wrap.className = "subj-quota";
-        wrap.title = `${s.nome} (${s.questions.length} domande disponibili)`;
 
+        const info = document.createElement("div");
+        info.className = "subj-quota-info";
         const nameSpan = document.createElement("span");
+        nameSpan.className = "subj-quota-name";
         nameSpan.textContent = s.nome;
+        const availSpan = document.createElement("span");
+        availSpan.className = "subj-quota-avail";
+        availSpan.textContent = `${maxQ} disponibili`;
+        info.append(nameSpan, availSpan);
 
-        const input = document.createElement("input");
-        input.type = "number";
-        input.min = "0";
-        input.max = String(s.questions.length);
-        input.value = String(rawVal);
-        input.addEventListener("input", () => {
-          const val = Math.max(0, Math.min(Number(input.value) || 0, s.questions.length));
+        const select = document.createElement("select");
+        select.className = "subj-quota-select";
+        select.setAttribute("aria-label", `Domande esame per ${s.nome}`);
+
+        const opts = buildQuotaOptions(maxQ);
+        if (!opts.includes(rawVal)) opts.push(rawVal);
+        opts.sort((a, b) => a - b);
+
+        for (const v of opts) {
+          const opt = document.createElement("option");
+          opt.value = String(v);
+          opt.textContent = v === 0 ? "0 (off)" : `${v} dom.`;
+          if (v === rawVal) opt.selected = true;
+          select.appendChild(opt);
+        }
+
+        select.addEventListener("change", () => {
+          const val = Math.max(0, Math.min(Number(select.value) || 0, maxQ));
           state.examConfig.perSubject[s.id] = val;
           saveExamConfig();
           updateExamButtonLabel();
           updateQuotaSummary();
         });
 
-        wrap.append(nameSpan, input);
+        wrap.append(info, select);
         elPerSubjectGrid.appendChild(wrap);
       }
       updateQuotaSummary();
     }
 
+    function syncExamSliders() {
+      const qs = getScopeQuestions(state.selectedScope);
+      const maxQuestions = Math.max(1, qs.length);
+      elExamCountRange.max = String(maxQuestions);
+      const clampedQ = Math.max(1, Math.min(Number(state.examConfig.questions) || DEFAULT_EXAM_QUESTIONS, maxQuestions));
+      elExamCountInput.value = String(clampedQ);
+      elExamCountRange.value = String(clampedQ);
+      setSliderFill(elExamCountRange);
+
+      const mins = Math.max(1, Math.min(Number(state.examConfig.minutes) || DEFAULT_EXAM_MINUTES, 300));
+      elExamMinutesInput.value = String(mins);
+      elExamMinutesRange.value = String(Math.max(5, Math.min(mins, 180)));
+      setSliderFill(elExamMinutesRange);
+    }
+
     function updateExamButtonLabel() {
       const qs = getScopeQuestions(state.selectedScope);
       const scopeName = getScopeName(state.selectedScope);
-      const demoTag = state.isFallback ? `<span class="demo-badge">Prova</span>` : "";
       const minutes = Math.max(1, Number(state.examConfig.minutes) || DEFAULT_EXAM_MINUTES);
 
       let examCount = Math.min(Math.max(1, Number(state.examConfig.questions) || DEFAULT_EXAM_QUESTIONS), qs.length);
@@ -554,7 +678,35 @@
       }
 
       elExamBtn.disabled = qs.length === 0 || examCount === 0;
-      elExamBtn.innerHTML = `Simulazione Esame · ${scopeName}${demoTag} (${examCount} dom. · ${minutes} min)`;
+      elExamBtn.textContent = `Simulazione Esame · ${scopeName} (${examCount} dom. · ${minutes} min)`;
+    }
+
+    function renderSubjectPicker() {
+      const scopes = [
+        { id: "ALL", nome: "Tutte le materie", chipLabel: "Tutte", count: state.subjects.reduce((acc, s) => acc + s.questions.length, 0) },
+        ...state.subjects.map(s => ({ id: s.id, nome: s.nome, chipLabel: s.nome, count: s.questions.length }))
+      ];
+
+      elSubjectSelect.innerHTML = "";
+      elScopeBar.innerHTML = "";
+
+      for (const sc of scopes) {
+        const opt = document.createElement("option");
+        opt.value = sc.id;
+        opt.textContent = `${sc.nome} (${sc.count} dom.)`;
+        if (sc.id === state.selectedScope) opt.selected = true;
+        elSubjectSelect.appendChild(opt);
+
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = `scope-chip ${state.selectedScope === sc.id ? "active" : ""}`;
+        chip.textContent = sc.chipLabel;
+        chip.addEventListener("click", () => {
+          state.selectedScope = sc.id;
+          renderMenu();
+        });
+        elScopeBar.appendChild(chip);
+      }
     }
 
     function renderMenu() {
@@ -562,23 +714,12 @@
       elMenuCard.hidden = false; elQuizCard.hidden = true; elBrowseCard.hidden = true; elResultCard.hidden = true;
       elProgressWrap.hidden = true; elModePill.textContent = "Menu"; elCounter.textContent = ""; elTimer.textContent = "";
 
-      elScopeBar.innerHTML = "";
-      const scopes = [{ id: "ALL", nome: "Tutte", isFallback: state.isFallback }, ...state.subjects];
-      for (const sc of scopes) {
-        const chip = document.createElement("button");
-        chip.className = `scope-chip ${state.selectedScope === sc.id ? "active" : ""}`;
-        chip.innerHTML = sc.isFallback ? `${sc.nome}<span class="demo-badge">Prova</span>` : sc.nome;
-        chip.addEventListener("click", () => { state.selectedScope = sc.id; renderMenu(); });
-        elScopeBar.appendChild(chip);
-      }
-
-      elExamCountInput.value = String(state.examConfig.questions);
-      elExamMinutesInput.value = String(state.examConfig.minutes);
+      renderSubjectPicker();
+      syncExamSliders();
       renderPerSubjectQuotas();
 
       const qs = getScopeQuestions(state.selectedScope);
       const scopeName = getScopeName(state.selectedScope);
-      const demoTag = state.isFallback ? `<span class="demo-badge">Prova</span>` : "";
 
       let ok = 0, ko = 0, na = 0;
       for (const q of qs) {
@@ -605,21 +746,21 @@
       ]) {
         const b = document.createElement("button");
         b.className = "menu-btn"; b.disabled = t.list.length === 0;
-        b.innerHTML = `<span>${t.label}${demoTag}</span><span class="badge">${t.list.length} dom.</span>`;
+        b.innerHTML = `<span>${t.label}</span><span class="badge">${t.list.length} dom.</span>`;
         b.addEventListener("click", () => startSession("study", state.selectedScope, t.label, shuffle(t.list)));
         elTargetedList.appendChild(b);
       }
 
       elMenuList.innerHTML = "";
       const genBtn = document.createElement("button");
-      genBtn.className = "menu-btn general";
-      genBtn.innerHTML = `<span>Quiz completo · ${scopeName}${demoTag}</span><span class="badge">${qs.length} dom.</span>`;
+      genBtn.className = "menu-btn general"; genBtn.disabled = qs.length === 0;
+      genBtn.innerHTML = `<span>Quiz completo · ${scopeName}</span><span class="badge">${qs.length} dom.</span>`;
       genBtn.addEventListener("click", () => startSession("study", state.selectedScope, `Quiz · ${scopeName}`, shuffle(qs)));
       elMenuList.appendChild(genBtn);
 
       const browseBtn = document.createElement("button");
       browseBtn.className = "menu-btn browse"; browseBtn.disabled = qs.length === 0;
-      browseBtn.innerHTML = `<span>Sfoglia domande · ${scopeName}${demoTag}</span><span class="badge">${qs.length} dom.</span>`;
+      browseBtn.innerHTML = `<span>Sfoglia domande · ${scopeName}</span><span class="badge">${qs.length} dom.</span>`;
       browseBtn.addEventListener("click", () => openBrowse(state.selectedScope));
       elMenuList.appendChild(browseBtn);
     }
@@ -658,6 +799,8 @@
         optsEl = document.getElementById("b-options"), prevBtn = document.getElementById("b-prev-btn"), nextBtn = document.getElementById("b-next-btn");
       if (!state.browseList.length) {
         elCounter.textContent = "0/0"; elProgress.style.width = "0%";
+        elBrowseRange.min = "0"; elBrowseRange.max = "0"; elBrowseRange.value = "0"; setSliderFill(elBrowseRange);
+        elBrowseRangeVal.textContent = "0 / 0";
         statusEl.className = "status-tag"; statusEl.textContent = "Nessuna domanda per questo filtro";
         imgEl.hidden = true; noteEl.hidden = true; qEl.textContent = "Cambia filtro per continuare.";
         optsEl.innerHTML = ""; prevBtn.disabled = true; nextBtn.disabled = true; return;
@@ -666,6 +809,9 @@
       const query = elBrowseSearch.value || "";
       elCounter.textContent = `${item.number ? `N. ${item.number} · ` : ""}${state.browseIndex + 1}/${total}`;
       elProgress.style.width = `${((state.browseIndex + 1) / total) * 100}%`;
+      elBrowseRange.min = "1"; elBrowseRange.max = String(total); elBrowseRange.value = String(state.browseIndex + 1);
+      setSliderFill(elBrowseRange);
+      elBrowseRangeVal.textContent = `${state.browseIndex + 1} / ${total}`;
       if (st === "correct") { statusEl.className = "status-tag ok"; statusEl.textContent = `Stato: Corretta · ${item.subject}`; }
       else if (st === "wrong") { statusEl.className = "status-tag ko"; statusEl.textContent = `Stato: Sbagliata · ${item.subject}`; }
       else if (st === "unanswered") { statusEl.className = "status-tag na"; statusEl.textContent = `Stato: Non risposta · ${item.subject}`; }
@@ -688,7 +834,7 @@
       state.studyVisited = new Array(questions.length).fill(false); state.index = 0;
       elMenuCard.hidden = true; elBrowseCard.hidden = true; elResultCard.hidden = true;
       elQuizCard.hidden = false; elProgressWrap.hidden = false;
-      elModePill.textContent = state.isFallback ? `${label} (Prova)` : label;
+      elModePill.textContent = label;
       if (mode === "exam") {
         state.examDurationSec = Math.max(1, Number(state.examConfig.minutes) || DEFAULT_EXAM_MINUTES) * 60;
         state.timeLeft = state.examDurationSec;
@@ -810,13 +956,42 @@
       document.getElementById("summary-text").textContent = `${state.activeLabel} · Esatte: ${ok} · Sbagliate: ${ko} · Non risposte: ${na}`;
     }
 
+    elSubjectSelect.addEventListener("change", () => {
+      state.selectedScope = elSubjectSelect.value;
+      renderMenu();
+    });
+
+    elExamCountRange.addEventListener("input", () => {
+      const val = Math.max(1, Number(elExamCountRange.value) || DEFAULT_EXAM_QUESTIONS);
+      state.examConfig.questions = val;
+      elExamCountInput.value = String(val);
+      setSliderFill(elExamCountRange);
+      saveExamConfig();
+      updateExamButtonLabel();
+    });
     elExamCountInput.addEventListener("input", () => {
-      state.examConfig.questions = Math.max(1, Number(elExamCountInput.value) || DEFAULT_EXAM_QUESTIONS);
+      const maxQ = Math.max(1, Number(elExamCountRange.max) || 500);
+      const val = Math.max(1, Math.min(Number(elExamCountInput.value) || DEFAULT_EXAM_QUESTIONS, maxQ));
+      state.examConfig.questions = val;
+      elExamCountRange.value = String(Math.min(val, Number(elExamCountRange.max) || val));
+      setSliderFill(elExamCountRange);
+      saveExamConfig();
+      updateExamButtonLabel();
+    });
+
+    elExamMinutesRange.addEventListener("input", () => {
+      const val = Math.max(1, Number(elExamMinutesRange.value) || DEFAULT_EXAM_MINUTES);
+      state.examConfig.minutes = val;
+      elExamMinutesInput.value = String(val);
+      setSliderFill(elExamMinutesRange);
       saveExamConfig();
       updateExamButtonLabel();
     });
     elExamMinutesInput.addEventListener("input", () => {
-      state.examConfig.minutes = Math.max(1, Number(elExamMinutesInput.value) || DEFAULT_EXAM_MINUTES);
+      const val = Math.max(1, Math.min(Number(elExamMinutesInput.value) || DEFAULT_EXAM_MINUTES, 300));
+      state.examConfig.minutes = val;
+      elExamMinutesRange.value = String(Math.max(5, Math.min(val, 180)));
+      setSliderFill(elExamMinutesRange);
       saveExamConfig();
       updateExamButtonLabel();
     });
@@ -843,6 +1018,11 @@
       updateExamButtonLabel();
     });
 
+    elBrowseRange.addEventListener("input", () => {
+      if (!state.browseList.length) return;
+      state.browseIndex = Math.max(0, Math.min(Number(elBrowseRange.value) - 1, state.browseList.length - 1));
+      renderBrowseQuestion();
+    });
     elBrowseSearch.addEventListener("input", () => applyBrowseFilter(0));
     document.getElementById("browse-filter").addEventListener("change", () => applyBrowseFilter(0));
     document.getElementById("browse-go-btn").addEventListener("click", () => {
@@ -876,44 +1056,6 @@
     elExamBtn.addEventListener("click", () => {
       const pool = buildExamPool(state.selectedScope);
       startSession("exam", state.selectedScope, `Esame · ${getScopeName(state.selectedScope)}`, pool);
-    });
-
-    document.getElementById("csv-upload").addEventListener("change", async (e) => {
-      const input = e.target;
-      const files = [...(input.files || [])];
-      if (!files.length) return;
-      const nextSubjects = state.isFallback ? [] : [...state.subjects];
-      let loadedCount = 0;
-      const skipped = [];
-      for (const file of files) {
-        const name = file.name.replace(/\.csv$/i, "");
-        const id = name.toLowerCase().trim();
-        const qs = parseCSV(await file.text(), id, name);
-        if (!qs.length) { skipped.push(file.name); continue; }
-        const entry = { id, nome: name, file: `csv/${file.name}`, isFallback: false, questions: qs };
-        const idx = nextSubjects.findIndex(s => s.id === id);
-        if (idx >= 0) nextSubjects[idx] = entry; else nextSubjects.push(entry);
-        loadedCount++;
-      }
-      if (loadedCount > 0) {
-        state.subjects = nextSubjects; state.isFallback = false; state.selectedScope = "ALL";
-        elStatus.textContent = `Caricate ${loadedCount} materie da CSV.` + (skipped.length ? ` Scartati: ${skipped.join(", ")}` : "");
-      } else {
-        elStatus.textContent = `Nessuna domanda valida trovata nei file selezionati (${skipped.join(", ")}).`;
-      }
-      input.value = "";
-      renderMenu();
-    });
-
-    document.getElementById("img-upload").addEventListener("change", (e) => {
-      const input = e.target;
-      const files = [...(input.files || [])];
-      for (const file of files) {
-        const url = URL.createObjectURL(file);
-        state.localImages[file.name] = url; state.localImages[file.name.toLowerCase()] = url;
-      }
-      elStatus.textContent = `Caricate ${files.length} immagini locali per questa sessione.`;
-      input.value = "";
     });
 
     document.getElementById("reset-stats-btn").addEventListener("click", () => {
