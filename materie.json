@@ -1,0 +1,23 @@
+[
+  { "id": "aerop", "nome": "Aerop", "file": "csv/Aerop.csv" },
+  { "id": "aib", "nome": "AIB", "file": "csv/AIB.csv" },
+  { "id": "atp", "nome": "ATP", "file": "csv/ATP.csv" },
+  { "id": "attrezzature", "nome": "Attrezzature", "file": "csv/Attrezzature.csv" },
+  { "id": "cartografia", "nome": "Cartografia", "file": "csv/Cartografia.csv" },
+  { "id": "cd", "nome": "CD", "file": "csv/CD.csv" },
+  { "id": "chimica", "nome": "Chimica", "file": "csv/Chimica.csv" },
+  { "id": "dpi", "nome": "DPI", "file": "csv/Dpi.csv" },
+  { "id": "elettrotecnica", "nome": "Elettrotecnica", "file": "csv/Elettrotecnica.csv" },
+  { "id": "ginnica", "nome": "Ginnica", "file": "csv/Ginnica.csv" },
+  { "id": "idraulica", "nome": "Idraulica", "file": "csv/Idraulica.csv" },
+  { "id": "nbcr", "nome": "NBCR", "file": "csv/NBCR.csv" },
+  { "id": "organiz", "nome": "Organiz", "file": "csv/Organiz.csv" },
+  { "id": "poliziagiudiziaria", "nome": "Polizia Giudiziaria", "file": "csv/PoliziaGiudiziaria.csv" },
+  { "id": "pos", "nome": "Pos", "file": "csv/Pos.csv" },
+  { "id": "previncendi", "nome": "PrevIncendi", "file": "csv/PrevIncendi.csv" },
+  { "id": "saf", "nome": "SAF", "file": "csv/SAF.csv" },
+  { "id": "sostestinguenti", "nome": "SostEstinguenti", "file": "csv/SostEstinguenti.csv" },
+  { "id": "sostpericolose", "nome": "SostPericolose", "file": "csv/SostPericolose.csv" },
+  { "id": "tpss", "nome": "TPSS", "file": "csv/TPSS.csv" },
+  { "id": "usar", "nome": "Usar", "file": "csv/Usar.csv" }
+]
